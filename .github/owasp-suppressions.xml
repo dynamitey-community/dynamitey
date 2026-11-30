@@ -33,7 +33,8 @@
     <cve>CVE-YYYY-NNNNN</cve>
   </suppress>
 
-  Entries below were checked against the 2026-10-12 report (run 38254785017).
+  Entries below were checked against the 2026-10-12 report (run 38254785017)
+  and widened after the 2026-11-30 report (run 46470177134), issue #180.
   A <cpe> is matched by Dependency-Check against the CPE 2.2 URI
   (cpe:/a:vendor:product:...), not the 2.3 string in the report. Each one is
   scoped to the package or file that was misidentified, so a later advisory
@@ -69,11 +70,15 @@
       target is Ruby (cpe:2.3:a:git:git:*:*:*:*:*:ruby:*:* and
       cpe:2.3:a:git_project:git). CVE-2024-32002 and the other hits are
       vulnerabilities in git itself. A vulnerable git on the runner is the
-      runner image, not this package.
+      runner image, not this package. A floating version such as 6.* gives
+      a version-less CPE whose 2.2 URI has no trailing colon
+      (cpe:/a:git_project:git), so the version part is optional here. The
+      2026-11-30 hits were CVE-2015-7545 (git), CVE-2021-23632 (the npm
+      "git" package) and CVE-2015-7082 (git in Apple Xcode).
     ]]></notes>
     <packageUrl regex="true">^pkg:nuget/GitVersion\.MsBuild@.*$</packageUrl>
-    <cpe regex="true">cpe:/a:git:git:.*</cpe>
-    <cpe regex="true">cpe:/a:git_project:git:.*</cpe>
+    <cpe regex="true">cpe:/a:git:git(:.*)?</cpe>
+    <cpe regex="true">cpe:/a:git_project:git(:.*)?</cpe>
   </suppress>
 
   <suppress>
@@ -86,8 +91,10 @@
       CVE-2020-17163 is the Windows installer, and CVE-2024-49050 /
       CVE-2025-49714 are the extension (fixed in 2024.18.2 and 2025.8.1).
       None of those products is the IronPython NuGet package.
+      IronPython.Wpf.dll, the WPF module that ships in the same package,
+      gets the same CPython binding at 3.4.2.
     ]]></notes>
-    <packageUrl regex="true">^pkg:(generic|nuget)/IronPython@.*$</packageUrl>
+    <packageUrl regex="true">^pkg:(generic|nuget)/IronPython(\.Wpf)?@.*$</packageUrl>
     <cpe regex="true">cpe:/a:python:python:.*</cpe>
     <cpe regex="true">cpe:/a:microsoft:python:.*</cpe>
   </suppress>
@@ -135,12 +142,12 @@
     <notes><![CDATA[
       CVE-2023-4914 is path traversal in cecilapp/cecil, a PHP static site
       generator, before 7.47.1 (cpe:2.3:a:cecil:cecil). Mono.Cecil.Mdb.dll
-      is the Mono symbol reader inside Mono.Cecil, the .NET IL library
-      bundled by coverlet and ILLink. The same files were also given
+      and Mono.Cecil.Pdb.dll are the Mono and Windows PDB symbol readers
+      inside Mono.Cecil, the .NET IL library bundled by coverlet and ILLink. The same files were also given
       cpe:2.3:a:mono-project:mono_framework, which is the Mono runtime, not
       this library.
     ]]></notes>
-    <packageUrl regex="true">^pkg:generic/Mono\.Cecil\.Mdb@.*$</packageUrl>
+    <packageUrl regex="true">^pkg:generic/Mono\.Cecil\.(Mdb|Pdb)@.*$</packageUrl>
     <cpe regex="true">cpe:/a:cecil:cecil:.*</cpe>
     <cpe regex="true">cpe:/a:mono-project:mono_framework:.*</cpe>
   </suppress>
@@ -174,11 +181,12 @@
     <notes><![CDATA[
       cpe:2.3:a:tasks:tasks is the Tasks.org Android app (CVE-2020-22475,
       CVE-2022-39349). It was applied to System.Threading.Tasks,
-      System.Threading.Tasks.Extensions, ILLink.Tasks, and the
+      System.Threading.Tasks.Extensions, System.Threading.Tasks.Parallel,
+      ILLink.Tasks, and the
       CommandLineParser nuspec because the file or package name contains
       "Tasks" and the version number collided.
     ]]></notes>
-    <packageUrl regex="true">^pkg:(generic/System\.Threading\.Tasks(\.Extensions)?|generic/ILLink\.Tasks|nuget/Microsoft\.NET\.ILLink\.Tasks|nuget/CommandLineParser)@.*$</packageUrl>
+    <packageUrl regex="true">^pkg:(generic/System\.Threading\.Tasks(\.Extensions|\.Parallel)?|generic/ILLink\.Tasks|nuget/Microsoft\.NET\.ILLink\.Tasks|nuget/CommandLineParser)@.*$</packageUrl>
     <cpe regex="true">cpe:/a:tasks:tasks:.*</cpe>
   </suppress>
 
@@ -197,12 +205,12 @@
       Nuspec package URLs were bound to cpe:2.3:a:microsoft:nuget at the
       package's own version (CVE-2022-41064, a .NET Framework information
       disclosure, and CVE-2022-30184). These packages are not the NuGet
-      client. NETStandard.Library was also bound to
-      cpe:2.3:a:microsoft:project_standard, which is Microsoft Project
+      client. NETStandard.Library and Microsoft.Bcl.AsyncInterfaces were
+      also bound to cpe:2.3:a:microsoft:project_standard, which is Microsoft Project
       Standard, not the .NET targeting pack. A package whose id is NuGet
       is not covered here.
     ]]></notes>
-    <packageUrl regex="true">^pkg:nuget/(Microsoft\.CSharp|Microsoft\.CodeAnalysis\.Analyzers|Microsoft\.NETCore\.Platforms|NETStandard\.Library)@.*$</packageUrl>
+    <packageUrl regex="true">^pkg:nuget/(Microsoft\.Bcl\.AsyncInterfaces|Microsoft\.CSharp|Microsoft\.CodeAnalysis\.Analyzers|Microsoft\.NETCore\.Platforms|NETStandard\.Library)@.*$</packageUrl>
     <cpe regex="true">cpe:/a:microsoft:nuget:.*</cpe>
     <cpe regex="true">cpe:/a:microsoft:project_standard:.*</cpe>
   </suppress>
