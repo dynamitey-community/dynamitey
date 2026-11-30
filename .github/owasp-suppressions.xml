@@ -91,10 +91,12 @@
       CVE-2020-17163 is the Windows installer, and CVE-2024-49050 /
       CVE-2025-49714 are the extension (fixed in 2024.18.2 and 2025.8.1).
       None of those products is the IronPython NuGet package.
-      IronPython.Wpf.dll, the WPF module that ships in the same package,
-      gets the same CPython binding at 3.4.2.
+      The other assemblies in the package (IronPython.Wpf.dll and
+      IronPython.SQLite.dll) get the same CPython
+      binding at 3.4.2, and a scan reports a different one each run, so
+      the rule covers the IronPython.* family. The CPEs stay as narrow.
     ]]></notes>
-    <packageUrl regex="true">^pkg:(generic|nuget)/IronPython(\.Wpf)?@.*$</packageUrl>
+    <packageUrl regex="true">^pkg:(generic|nuget)/IronPython(\.[A-Za-z]+)?@.*$</packageUrl>
     <cpe regex="true">cpe:/a:python:python:.*</cpe>
     <cpe regex="true">cpe:/a:microsoft:python:.*</cpe>
   </suppress>
@@ -141,13 +143,14 @@
   <suppress>
     <notes><![CDATA[
       CVE-2023-4914 is path traversal in cecilapp/cecil, a PHP static site
-      generator, before 7.47.1 (cpe:2.3:a:cecil:cecil). Mono.Cecil.Mdb.dll
-      and Mono.Cecil.Pdb.dll are the Mono and Windows PDB symbol readers
-      inside Mono.Cecil, the .NET IL library bundled by coverlet and ILLink. The same files were also given
+      generator, before 7.47.1 (cpe:2.3:a:cecil:cecil). Mono.Cecil.dll and
+      its Mdb, Pdb and Rocks assemblies are Mono.Cecil, the .NET IL
+      library bundled by coverlet and ILLink. A scan reports a different
+      one of them each run, so the rule covers the Mono.Cecil family. The same files were also given
       cpe:2.3:a:mono-project:mono_framework, which is the Mono runtime, not
       this library.
     ]]></notes>
-    <packageUrl regex="true">^pkg:generic/Mono\.Cecil\.(Mdb|Pdb)@.*$</packageUrl>
+    <packageUrl regex="true">^pkg:generic/Mono\.Cecil(\.[A-Za-z]+)?@.*$</packageUrl>
     <cpe regex="true">cpe:/a:cecil:cecil:.*</cpe>
     <cpe regex="true">cpe:/a:mono-project:mono_framework:.*</cpe>
   </suppress>
