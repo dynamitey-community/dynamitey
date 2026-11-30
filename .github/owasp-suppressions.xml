@@ -103,6 +103,24 @@
 
   <suppress>
     <notes><![CDATA[
+      ACCEPTED RISK, not a false positive. Accepted by the maintainer
+      (AtwoodTM) on 2026-11-30, issue #180.
+      IronPython.SQLite.dll was bound to cpe:2.3:a:sqlite:sqlite:3.4.2.
+      The version is IronPython's, not SQLite's, but the assembly is a
+      managed C# port of SQLite 3.7.x, so SQLite CVEs fixed after that
+      line (CVE-2015-5895, CVE-2017-10989, CVE-2019-19646, CVE-2020-11656
+      and others) may genuinely apply to it. It is accepted because
+      IronPython is referenced only by Tests/Tests.csproj, is never
+      shipped in Dynamitey.Community, and no test imports sqlite3, so the
+      code is never loaded. Revisit if a test starts using sqlite3 or if
+      IronPython moves out of the test project.
+    ]]></notes>
+    <packageUrl regex="true">^pkg:generic/IronPython\.SQLite@.*$</packageUrl>
+    <cpe regex="true">cpe:/a:sqlite:sqlite(:.*)?</cpe>
+  </suppress>
+
+  <suppress>
+    <notes><![CDATA[
       LibGit2Sharp.dll 0.31.0 was given cpe:2.3:a:libgit2:libgit2:0.31.0.
       That is the managed assembly version, not the native library.
       LibGit2Sharp 0.31.0 (2024-12-03) ships libgit2 1.8.4. CVE-2024-24577
